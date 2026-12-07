@@ -1,6 +1,8 @@
 import { projects } from "@/lib/projects";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import FavoriteButton from "./favorite-button";
+
 
 export const instant = false;
 
@@ -23,8 +25,13 @@ export default async function ProjectPage ({
     
     return(
         <main className="p-8">
-            <h1 className="text-2xl font-bold">{project?.name}</h1>
-            <p className="mt-2">{project?.description}</p>
+            <div className="flex items-start justify-between gap-4">
+                <div>
+                    <h1 className="text-2xl font-bold">{project?.name}</h1>
+                    <p className="mt-2">{project?.description}</p>
+                </div>
+                <FavoriteButton />
+            </div>
             <Link href="/projects" className="text-blue-500 underline">
                 Back to Projects
             </Link>
