@@ -42,3 +42,13 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 - loading.tsx shows while the page is still waiting on something slow, such as our 2-second delay or a data fetch, and it is replaced when the page is ready. error.tsx shows when something throws an error while the page renders, like /projects/broken, and it replaces the page with a message and a Try again button.
 3. Why must error.tsx start with "use client"?
 - An error boundary has to react to errors and handle user actions like clicking Try again. That needs client-side React features (state, event handlers) that Server Components don't have, so the file must be a Client Component.
+
+1. Which of your files are Client Components, and why?
+- `app/projects/project-search.tsx` is a Client Component because it uses `useState` and an `onChange` event handler to update the search query and filter projects in the browser.
+- `app/projects/[slug]/favorite-button.tsx` is also a Client Component because it uses state and a click handler to toggle the Favorite button.
+
+2. Why is your `/projects` page not a Client Component?
+- `/projects` reads and provides the local `projects` data, so it stays a Server Component and passes that data to `ProjectSearch` as a prop. Only the interactive search UI needs to run as a Client Component.
+
+3. How does the list get from the server page to the search box?
+- The Server Component in `app/projects/page.tsx` passes the `projects` array to `ProjectSearch`. `ProjectSearch` stores the current query in client state and filters the received array before rendering matching links.
